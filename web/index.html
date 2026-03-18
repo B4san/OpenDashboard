@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashmon Operator</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Operator Console</p>
+          <h1>Dashmon</h1>
+        </div>
+        <div class="actions">
+          <input id="tokenInput" type="password" placeholder="Operator Bearer Token" />
+          <button id="connectBtn">Connect</button>
+        </div>
+      </header>
+
+      <section class="grid">
+        <article class="card">
+          <h2>CPU</h2>
+          <p id="cpuModel" class="muted">-</p>
+          <p id="cpuLoad" class="metric">-</p>
+        </article>
+        <article class="card">
+          <h2>Memory</h2>
+          <p id="memoryUsed" class="metric">-</p>
+          <p id="memoryPct" class="muted">-</p>
+        </article>
+        <article class="card">
+          <h2>Uptime</h2>
+          <p id="uptime" class="metric">-</p>
+        </article>
+        <article class="card">
+          <h2>Docker</h2>
+          <p id="dockerStatus" class="metric">-</p>
+        </article>
+        <article class="card">
+          <h2>AI Risk</h2>
+          <p id="riskSummary" class="metric">-</p>
+          <p id="blockedCount" class="muted">-</p>
+        </article>
+      </section>
+
+      <section class="split">
+        <article class="panel">
+          <div class="panel-head">
+            <h3>Processes</h3>
+            <span id="procCount" class="pill">0</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>PID</th><th>Name</th><th>CPU%</th><th>MEM%</th><th>User</th></tr>
+              </thead>
+              <tbody id="processRows"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h3>Containers</h3>
+            <span id="contCount" class="pill">0</span>
+          </div>
+          <div id="containers" class="stack"></div>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h3>AI Timeline</h3>
+          <span id="aiCount" class="pill">0</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Time</th><th>Actor</th><th>Run</th><th>Command</th><th>Risk</th><th>Decision</th></tr>
+            </thead>
+            <tbody id="aiRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="/operator.js"></script>
+  </body>
+</html>

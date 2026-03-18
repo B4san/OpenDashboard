@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashmon Consult</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell consult">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Consult View</p>
+          <h1>Live Infrastructure Snapshot</h1>
+        </div>
+        <div class="actions">
+          <input id="tokenInput" type="password" placeholder="Consult Bearer Token" />
+          <button id="connectBtn">Connect</button>
+        </div>
+      </header>
+
+      <section class="grid">
+        <article class="card">
+          <h2>Host Load</h2>
+          <p id="cpuLoad" class="metric">-</p>
+        </article>
+        <article class="card">
+          <h2>Memory Used</h2>
+          <p id="memoryUsed" class="metric">-</p>
+        </article>
+        <article class="card">
+          <h2>Docker Reachability</h2>
+          <p id="dockerStatus" class="metric">-</p>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h3>Visible Containers</h3>
+          <span id="contCount" class="pill">0</span>
+        </div>
+        <div id="containers" class="stack"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h3>Incident Summary</h3>
+          <span id="incidentCount" class="pill">0</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Time</th><th>Actor</th><th>Run</th><th>Risk</th><th>Decision</th></tr>
+            </thead>
+            <tbody id="incidentRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="/consult.js"></script>
+  </body>
+</html>
